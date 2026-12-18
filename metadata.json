@@ -1,0 +1,6 @@
+{
+  "name": "Baithak",
+  "description": "Live social voice rooms with real-time peer audio, virtual gifts, and built-in multiplayer party games.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #101223;
+  --color-surface: #191E38;
+  --color-surface-raised: #22294A;
+  --color-ink: #F8FAFC;
+  --color-ink-muted: #9AA8C7;
+  --color-ink-subtle: #6F7FA3;
+  --color-accent: #FF5A6E;
+  --color-accent-hover: #FF7183;
+  --color-amber-voice: #FFB020;
+  --color-emerald-live: #10B981;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #101223;
+    color: #F8FAFC;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #FFB020;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+.chime-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.chime-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chime-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.chime-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Real audio-level speaking halo animation */
+@keyframes voiceRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.voice-ripple {
+  animation: voiceRipple 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Live room equalizer bars (compositor-only scaleY) */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+/* Floating reaction drift */
+@keyframes floatReaction {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 10px), -30px, 0) scale(1.1);
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift-x-end, -12px), -220px, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gift banner entrance */
+@keyframes giftEnter {
+  0% {
+    transform: translate3d(-24px, 0, 0) scale(0.95);
+    opacity: 0;
+  }
+  14% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  86% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(18px, -8px, 0) scale(0.97);
+    opacity: 0;
+  }
+}
+
+.animate-gift-banner {
+  animation: giftEnter 3.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle modal/sheet reveal */
+@keyframes softSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-soft-up {
+  animation: softSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Dice roll shake */
+@keyframes diceTumble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-18deg) scale(1.1); }
+  50% { transform: rotate(16deg) scale(1.06); }
+  75% { transform: rotate(-10deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.animate-dice-tumble {
+  animation: diceTumble 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-ripple,
+  .eq-bar,
+  .animate-float-reaction,
+  .animate-gift-banner,
+  .animate-soft-up,
+  .animate-dice-tumble {
+    animation: none !important;
+  }
+}
